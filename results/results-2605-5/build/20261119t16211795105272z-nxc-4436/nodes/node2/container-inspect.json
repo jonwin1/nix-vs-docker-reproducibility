@@ -1,0 +1,248 @@
+[
+    {
+        "Id": "b42ac8084474d08e0512d90ab4249ccbc9060b6abfb7f3ae41410ea89afb9588",
+        "Created": "2026-11-19T16:23:48.475579096Z",
+        "Path": "/nix/store/wkx5a4xa1km0smk6v1gd62bb3idrxrai-nixos-system-node2-26.05pre-git/init",
+        "Args": [],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 22495,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-11-19T16:23:48.544896575Z",
+            "FinishedAt": "0001-01-01T00:00:00Z"
+        },
+        "Image": "sha256:e64b22a27e9fa083d4a0ced8283e3c11d9c405e4aa360a2d1dee82a5ffbdaa5a",
+        "ResolvConfPath": "/home/user/.local/share/docker/containers/b42ac8084474d08e0512d90ab4249ccbc9060b6abfb7f3ae41410ea89afb9588/resolv.conf",
+        "HostnamePath": "/home/user/.local/share/docker/containers/b42ac8084474d08e0512d90ab4249ccbc9060b6abfb7f3ae41410ea89afb9588/hostname",
+        "HostsPath": "/home/user/.local/share/docker/containers/b42ac8084474d08e0512d90ab4249ccbc9060b6abfb7f3ae41410ea89afb9588/hosts",
+        "LogPath": "/home/user/.local/share/docker/containers/b42ac8084474d08e0512d90ab4249ccbc9060b6abfb7f3ae41410ea89afb9588/b42ac8084474d08e0512d90ab4249ccbc9060b6abfb7f3ae41410ea89afb9588-json.log",
+        "Name": "/docker-node2-1",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "docker_nxc-shared:/var/nxc/shared:rw",
+                "/home/user/experiment/nxc/artifact/composition/docker/deployment.json:/etc/nxc/deployment.json:rw",
+                "/sys/fs/cgroup:/sys/fs/cgroup:rw",
+                "/nix/store:/nix/store:ro",
+                "/nix/store/083cjcc683q38ll1qklkdj2crmzl4asb-container-system-env:/run/system:ro",
+                "/tmp/shared:/tmp/shared:rw"
+            ],
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "docker_default",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": [
+                "CAP_SYS_ADMIN",
+                "CAP_SYS_NICE"
+            ],
+            "CapDrop": null,
+            "CgroupnsMode": "host",
+            "Dns": null,
+            "DnsOptions": null,
+            "DnsSearch": null,
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 200,
+            "PidMode": "",
+            "Privileged": true,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": [
+                "label=disable"
+            ],
+            "Tmpfs": {
+                "/run": "",
+                "/run/wrappers": "exec,suid",
+                "/tmp": "exec,mode=777"
+            },
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": null,
+            "ReadonlyPaths": null
+        },
+        "GraphDriver": {
+            "Data": null,
+            "Name": "overlayfs"
+        },
+        "Mounts": [
+            {
+                "Type": "bind",
+                "Source": "/nix/store",
+                "Destination": "/nix/store",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/nix/store/083cjcc683q38ll1qklkdj2crmzl4asb-container-system-env",
+                "Destination": "/run/system",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/tmp/shared",
+                "Destination": "/tmp/shared",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/home/user/experiment/nxc/artifact/composition/docker/deployment.json",
+                "Destination": "/etc/nxc/deployment.json",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/sys/fs/cgroup",
+                "Destination": "/sys/fs/cgroup",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "volume",
+                "Name": "docker_nxc-shared",
+                "Source": "/home/user/.local/share/docker/volumes/docker_nxc-shared/_data",
+                "Destination": "/var/nxc/shared",
+                "Driver": "local",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": ""
+            }
+        ],
+        "Config": {
+            "Hostname": "node2",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "Tty": true,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/bin:/usr/bin:/run/current-system/sw/bin",
+                "container=docker",
+                "NIX_REMOTE="
+            ],
+            "Cmd": [
+                "/nix/store/wkx5a4xa1km0smk6v1gd62bb3idrxrai-nixos-system-node2-26.05pre-git/init"
+            ],
+            "Image": "nxc-docker-base-image:latest",
+            "Volumes": null,
+            "WorkingDir": "",
+            "Entrypoint": null,
+            "Labels": {
+                "com.docker.compose.config-hash": "f5158bba1ca4c0b86a13bda29ab6551292fb4357c62f98654137998d866c6498",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "",
+                "com.docker.compose.image": "sha256:e64b22a27e9fa083d4a0ced8283e3c11d9c405e4aa360a2d1dee82a5ffbdaa5a",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "docker",
+                "com.docker.compose.project.config_files": "/home/user/experiment/nxc/artifact/composition/docker/docker-compose.json",
+                "com.docker.compose.project.working_dir": "/home/user/experiment/nxc/artifact/composition/docker",
+                "com.docker.compose.service": "node2",
+                "com.docker.compose.version": "2.36.0"
+            },
+            "StopSignal": "SIGINT"
+        },
+        "NetworkSettings": {
+            "SandboxID": "69bfd750c852fb30cbfb6d90b5dc3005f63d65f27f435ed02c231febe34a50d2",
+            "SandboxKey": "/run/user/1000/docker/netns/69bfd750c852",
+            "Ports": {},
+            "Networks": {
+                "docker_default": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": [
+                        "docker-node2-1",
+                        "node2"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "d136ffdfe6c031ac6facc676987dc7cdf55a39a7b371cf3e15c18dbc8e4d78df",
+                    "EndpointID": "8ad200ee135f89448b1d77c886d2584ae790cf420aeaf6f8367cfab65155df07",
+                    "Gateway": "172.18.0.1",
+                    "IPAddress": "172.18.0.2",
+                    "MacAddress": "8a:39:3c:b1:ce:47",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "docker-node2-1",
+                        "node2",
+                        "b42ac8084474"
+                    ]
+                }
+            }
+        }
+    }
+]

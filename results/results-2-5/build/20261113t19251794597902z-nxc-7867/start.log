@@ -1,0 +1,34 @@
+Starting
+Use last build:
+/home/user/experiment/nxc/build/composition::docker
+      create  /home/user/experiment/nxc/deploy
+just start ???
+run start command in
+additionally exposed symbols:
+    node1, node2, node3, runner,
+    ,
+    start_all, test_script, machines, driver, log, os, subtest, run_tests, join_all, retry, serial_stdout_off, serial_stdout_on, Machine
+starting docker compose
+(finished: starting docker compose, in 0.00 seconds)
+ Network docker_default  Creating
+ Network docker_default  Created
+ Volume "docker_nxc-shared"  Creating
+ Volume "docker_nxc-shared"  Created
+ Container docker-node3-1  Creating
+ Container docker-runner-1  Creating
+ Container docker-node1-1  Creating
+ Container docker-node2-1  Creating
+ Container docker-node3-1  Created
+ Container docker-runner-1  Created
+ Container docker-node1-1  Created
+ Container docker-node2-1  Created
+ Container docker-node2-1  Starting
+ Container docker-node3-1  Starting
+ Container docker-runner-1  Starting
+ Container docker-node1-1  Starting
+ Container docker-node1-1  Started
+ Container docker-runner-1  Started
+ Container docker-node2-1  Started
+ Container docker-node3-1  Started
+(finished: run start command in, in 1.38 seconds)
+Started

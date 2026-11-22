@@ -1,0 +1,43 @@
+[0s] ========================================
+[0s] Scenario: burst
+[0s] ========================================
+[0s] Run ID: 20261119T155401Z-5889-22323
+[0s] Started at: 2026-11-19T15:54:01Z
+[0s] Settings: writes=3 burst_writes=6 delay_ms=250 loss_rate=0.30
+[0s] CONTROL action=heal http=200
+[0s] Waiting for three reachable nodes and one leader
+[0s] Cluster is ready
+[0s] STATE phase=initial leader=node2 term=1 term_delta=0 nodes=node1:Follower/t=1/dt=0/c=4/dc=0/a=4/da=0/up=true node2:Leader/t=1/dt=0/c=4/dc=0/a=4/da=0/up=true node3:Follower/t=1/dt=0/c=4/dc=0/a=4/da=0/up=true
+[0s] Writing 6 key(s): phase=burst node=node1 parallel=yes
+[0s] PUT phase=burst node=node1 key=20261119T155401Z-5889-22323-burst-2 http=200
+[0s] PUT phase=burst node=node1 key=20261119T155401Z-5889-22323-burst-1 http=200
+[0s] PUT phase=burst node=node1 key=20261119T155401Z-5889-22323-burst-3 http=200
+[0s] PUT phase=burst node=node1 key=20261119T155401Z-5889-22323-burst-6 http=200
+[0s] PUT phase=burst node=node1 key=20261119T155401Z-5889-22323-burst-5 http=200
+[0s] PUT phase=burst node=node1 key=20261119T155401Z-5889-22323-burst-4 http=200
+[0s] STATE phase=after-writes leader=node2 term=1 term_delta=0 nodes=node1:Follower/t=1/dt=0/c=9/dc=5/a=9/da=5/up=true node2:Leader/t=1/dt=0/c=10/dc=6/a=10/da=6/up=true node3:Follower/t=1/dt=0/c=9/dc=5/a=9/da=5/up=true
+[0s] Observing convergence for up to 12s
+[0s] OBSERVATION cluster converged
+[0s] STATE phase=settled leader=node2 term=1 term_delta=0 nodes=node1:Follower/t=1/dt=0/c=10/dc=6/a=10/da=6/up=true node2:Leader/t=1/dt=0/c=10/dc=6/a=10/da=6/up=true node3:Follower/t=1/dt=0/c=10/dc=6/a=10/da=6/up=true
+[0s] Reading written keys from all nodes
+[0s] GET node=node1 key=20261119T155401Z-5889-22323-burst-1 http=200 result=match value=burst-burst-1 expected=burst-burst-1
+[0s] GET node=node1 key=20261119T155401Z-5889-22323-burst-2 http=200 result=match value=burst-burst-2 expected=burst-burst-2
+[0s] GET node=node1 key=20261119T155401Z-5889-22323-burst-3 http=200 result=match value=burst-burst-3 expected=burst-burst-3
+[0s] GET node=node1 key=20261119T155401Z-5889-22323-burst-4 http=200 result=match value=burst-burst-4 expected=burst-burst-4
+[0s] GET node=node1 key=20261119T155401Z-5889-22323-burst-5 http=200 result=match value=burst-burst-5 expected=burst-burst-5
+[0s] GET node=node1 key=20261119T155401Z-5889-22323-burst-6 http=200 result=match value=burst-burst-6 expected=burst-burst-6
+[0s] GET node=node2 key=20261119T155401Z-5889-22323-burst-1 http=200 result=match value=burst-burst-1 expected=burst-burst-1
+[0s] GET node=node2 key=20261119T155401Z-5889-22323-burst-2 http=200 result=match value=burst-burst-2 expected=burst-burst-2
+[0s] GET node=node2 key=20261119T155401Z-5889-22323-burst-3 http=200 result=match value=burst-burst-3 expected=burst-burst-3
+[0s] GET node=node2 key=20261119T155401Z-5889-22323-burst-4 http=200 result=match value=burst-burst-4 expected=burst-burst-4
+[0s] GET node=node2 key=20261119T155401Z-5889-22323-burst-5 http=200 result=match value=burst-burst-5 expected=burst-burst-5
+[0s] GET node=node2 key=20261119T155401Z-5889-22323-burst-6 http=200 result=match value=burst-burst-6 expected=burst-burst-6
+[0s] GET node=node3 key=20261119T155401Z-5889-22323-burst-1 http=200 result=match value=burst-burst-1 expected=burst-burst-1
+[0s] GET node=node3 key=20261119T155401Z-5889-22323-burst-2 http=200 result=match value=burst-burst-2 expected=burst-burst-2
+[0s] GET node=node3 key=20261119T155401Z-5889-22323-burst-3 http=200 result=match value=burst-burst-3 expected=burst-burst-3
+[0s] GET node=node3 key=20261119T155401Z-5889-22323-burst-4 http=200 result=match value=burst-burst-4 expected=burst-burst-4
+[0s] GET node=node3 key=20261119T155401Z-5889-22323-burst-5 http=200 result=match value=burst-burst-5 expected=burst-burst-5
+[0s] GET node=node3 key=20261119T155401Z-5889-22323-burst-6 http=200 result=match value=burst-burst-6 expected=burst-burst-6
+[0s] Finished at: 2026-11-19T15:54:01Z
+[0s] Log: /var/tmp/raftly-results/cluster/burst-20261119T155401Z-5889-22323.log
+[0s] Exit code: 0

@@ -1,0 +1,194 @@
+Raftly failure scenarios
+Started at: 2026-11-19T15:52:32Z
+
+========================================
+Scenario: split-brain-2011
+========================================
+Running scenario: split-brain-2011 (TestChaosSplitBrain)
+=== RUN   TestChaosSplitBrain
+2026-11-19T15:52:55.947Z	INFO	raft/election.go:138	pre-vote won, escalating to election	{"node": "node1", "term": 1, "votes": 2, "needed": 2}
+2026-11-19T15:52:55.947Z	INFO	raft/node.go:394	→ candidate	{"node": "node1", "term": 1}
+2026-11-19T15:52:55.947Z	INFO	raft/election.go:221	vote granted	{"node": "node3", "candidate": "node1", "term": 1}
+2026-11-19T15:52:55.947Z	INFO	raft/election.go:146	election won	{"node": "node1", "term": 1, "votes": 2}
+2026-11-19T15:52:55.947Z	INFO	raft/node.go:420	→ leader	{"node": "node1", "term": 1, "log_index": 1}
+2026-11-19T15:52:55.947Z	INFO	raft/election.go:221	vote granted	{"node": "node2", "candidate": "node1", "term": 1}
+2026-11-19T15:52:55.947Z	INFO	raft/node.go:354	→ follower	{"node": "node2", "from": "Follower", "term": 1, "leader": "node1"}
+2026-11-19T15:52:55.947Z	INFO	raft/replication.go:307	committed	{"node": "node1", "index": 1, "term": 1}
+2026-11-19T15:52:55.947Z	INFO	raft/node.go:354	→ follower	{"node": "node3", "from": "Follower", "term": 1, "leader": "node1"}
+2026-11-19T15:52:55.950Z	INFO	raft/replication.go:307	committed	{"node": "node1", "index": 2, "term": 1}
+2026-11-19T15:52:55.950Z	INFO	raft/replication.go:307	committed	{"node": "node1", "index": 3, "term": 1}
+2026-11-19T15:52:55.950Z	INFO	raft/replication.go:307	committed	{"node": "node1", "index": 4, "term": 1}
+2026-11-19T15:52:55.950Z	INFO	raft/replication.go:307	committed	{"node": "node1", "index": 5, "term": 1}
+2026-11-19T15:52:55.950Z	INFO	raft/replication.go:307	committed	{"node": "node1", "index": 6, "term": 1}
+2026-11-19T15:52:55.950Z	INFO	raft/replication.go:307	committed	{"node": "node1", "index": 7, "term": 1}
+2026-11-19T15:52:55.950Z	INFO	raft/replication.go:307	committed	{"node": "node1", "index": 8, "term": 1}
+2026-11-19T15:52:55.950Z	INFO	raft/replication.go:307	committed	{"node": "node1", "index": 9, "term": 1}
+2026-11-19T15:52:55.950Z	INFO	raft/replication.go:307	committed	{"node": "node1", "index": 10, "term": 1}
+2026-11-19T15:52:55.950Z	INFO	raft/replication.go:307	committed	{"node": "node1", "index": 11, "term": 1}
+2026-11-19T15:52:56.178Z	INFO	raft/election.go:159	election lost	{"node": "node3", "term": 1, "votes": 1, "needed": 2}
+2026-11-19T15:52:56.178Z	INFO	raft/node.go:354	→ follower	{"node": "node3", "from": "PreCandidate", "term": 1, "leader": ""}
+2026-11-19T15:52:56.212Z	INFO	raft/election.go:159	election lost	{"node": "node2", "term": 1, "votes": 1, "needed": 2}
+2026-11-19T15:52:56.212Z	INFO	raft/node.go:354	→ follower	{"node": "node2", "from": "PreCandidate", "term": 1, "leader": ""}
+2026-11-19T15:52:56.462Z	INFO	raft/election.go:138	pre-vote won, escalating to election	{"node": "node3", "term": 2, "votes": 2, "needed": 2}
+2026-11-19T15:52:56.462Z	INFO	raft/node.go:394	→ candidate	{"node": "node3", "term": 2}
+2026-11-19T15:52:56.462Z	INFO	raft/election.go:221	vote granted	{"node": "node2", "candidate": "node3", "term": 2}
+2026-11-19T15:52:56.462Z	INFO	raft/election.go:146	election won	{"node": "node3", "term": 2, "votes": 2}
+2026-11-19T15:52:56.462Z	INFO	raft/node.go:420	→ leader	{"node": "node3", "term": 2, "log_index": 12}
+2026-11-19T15:52:56.462Z	INFO	raft/node.go:354	→ follower	{"node": "node2", "from": "Follower", "term": 2, "leader": "node3"}
+2026-11-19T15:52:56.473Z	INFO	raft/replication.go:307	committed	{"node": "node3", "index": 12, "term": 2}
+2026-11-19T15:52:56.954Z	INFO	raft/replication.go:307	committed	{"node": "node3", "index": 13, "term": 2}
+2026-11-19T15:52:56.954Z	INFO	raft/replication.go:307	committed	{"node": "node3", "index": 14, "term": 2}
+2026-11-19T15:52:56.954Z	INFO	raft/replication.go:307	committed	{"node": "node3", "index": 15, "term": 2}
+2026-11-19T15:52:56.954Z	INFO	raft/replication.go:307	committed	{"node": "node3", "index": 16, "term": 2}
+2026-11-19T15:52:56.954Z	INFO	raft/replication.go:307	committed	{"node": "node3", "index": 17, "term": 2}
+2026-11-19T15:52:56.955Z	INFO	raft/node.go:354	→ follower	{"node": "node1", "from": "Leader", "term": 2, "leader": "node3"}
+2026-11-19T15:52:56.955Z	WARN	raft/replication.go:90	log conflict: truncating	{"node": "node1", "from_index": 12, "local_term": 1, "leader_term": 2}
+github.com/ani03sha/raftly/raft.(*RaftNode).handleAppendEntries
+	/src/raftly/raft/replication.go:90
+github.com/ani03sha/raftly/raft.(*RaftNode).HandleAppendEntries
+	/src/raftly/raft/node.go:558
+github.com/ani03sha/raftly/transport.(*InMemTransport).SendAppendEntries
+	/src/raftly/transport/inmem.go:102
+github.com/ani03sha/raftly/raft.(*RaftNode).replicateTo
+	/src/raftly/raft/replication.go:207
+--- PASS: TestChaosSplitBrain (1.93s)
+PASS
+ok  	github.com/ani03sha/raftly/tests	1.938s
+RESULT: PASS (split-brain-2011)
+
+========================================
+Scenario: leader-isolation-write-loss
+========================================
+Running scenario: leader-isolation-write-loss (TestChaosLeaderIsolation)
+=== RUN   TestChaosLeaderIsolation
+2026-11-19T15:52:58.428Z	INFO	raft/election.go:138	pre-vote won, escalating to election	{"node": "node2", "term": 1, "votes": 2, "needed": 2}
+2026-11-19T15:52:58.428Z	INFO	raft/node.go:394	→ candidate	{"node": "node2", "term": 1}
+2026-11-19T15:52:58.428Z	INFO	raft/election.go:221	vote granted	{"node": "node3", "candidate": "node2", "term": 1}
+2026-11-19T15:52:58.428Z	INFO	raft/election.go:146	election won	{"node": "node2", "term": 1, "votes": 2}
+2026-11-19T15:52:58.428Z	INFO	raft/node.go:420	→ leader	{"node": "node2", "term": 1, "log_index": 1}
+2026-11-19T15:52:58.429Z	INFO	raft/election.go:221	vote granted	{"node": "node1", "candidate": "node2", "term": 1}
+2026-11-19T15:52:58.429Z	INFO	raft/node.go:354	→ follower	{"node": "node1", "from": "Follower", "term": 1, "leader": "node2"}
+2026-11-19T15:52:58.429Z	INFO	raft/replication.go:307	committed	{"node": "node2", "index": 1, "term": 1}
+2026-11-19T15:52:58.429Z	INFO	raft/node.go:354	→ follower	{"node": "node3", "from": "Follower", "term": 1, "leader": "node2"}
+2026-11-19T15:52:58.438Z	INFO	raft/replication.go:307	committed	{"node": "node2", "index": 2, "term": 1}
+2026-11-19T15:52:58.438Z	INFO	raft/replication.go:307	committed	{"node": "node2", "index": 3, "term": 1}
+2026-11-19T15:52:58.438Z	INFO	raft/replication.go:307	committed	{"node": "node2", "index": 4, "term": 1}
+2026-11-19T15:52:58.438Z	INFO	raft/replication.go:307	committed	{"node": "node2", "index": 5, "term": 1}
+2026-11-19T15:52:58.438Z	INFO	raft/replication.go:307	committed	{"node": "node2", "index": 6, "term": 1}
+2026-11-19T15:52:58.438Z	INFO	raft/replication.go:307	committed	{"node": "node2", "index": 7, "term": 1}
+2026-11-19T15:52:58.438Z	INFO	raft/replication.go:307	committed	{"node": "node2", "index": 8, "term": 1}
+2026-11-19T15:52:58.438Z	INFO	raft/replication.go:307	committed	{"node": "node2", "index": 9, "term": 1}
+2026-11-19T15:52:58.438Z	INFO	raft/replication.go:307	committed	{"node": "node2", "index": 10, "term": 1}
+2026-11-19T15:52:58.438Z	INFO	raft/replication.go:307	committed	{"node": "node2", "index": 11, "term": 1}
+2026-11-19T15:52:58.438Z	INFO	raft/replication.go:307	committed	{"node": "node2", "index": 12, "term": 1}
+2026-11-19T15:52:58.438Z	INFO	raft/replication.go:307	committed	{"node": "node2", "index": 13, "term": 1}
+2026-11-19T15:52:58.438Z	INFO	raft/replication.go:307	committed	{"node": "node2", "index": 14, "term": 1}
+2026-11-19T15:52:58.438Z	INFO	raft/replication.go:307	committed	{"node": "node2", "index": 15, "term": 1}
+2026-11-19T15:52:58.438Z	INFO	raft/replication.go:307	committed	{"node": "node2", "index": 16, "term": 1}
+2026-11-19T15:52:58.438Z	INFO	raft/replication.go:307	committed	{"node": "node2", "index": 17, "term": 1}
+2026-11-19T15:52:58.438Z	INFO	raft/replication.go:307	committed	{"node": "node2", "index": 18, "term": 1}
+2026-11-19T15:52:58.438Z	INFO	raft/replication.go:307	committed	{"node": "node2", "index": 19, "term": 1}
+2026-11-19T15:52:58.438Z	INFO	raft/replication.go:307	committed	{"node": "node2", "index": 20, "term": 1}
+2026-11-19T15:52:58.445Z	INFO	raft/replication.go:307	committed	{"node": "node2", "index": 21, "term": 1}
+2026-11-19T15:52:58.632Z	INFO	raft/election.go:159	election lost	{"node": "node3", "term": 1, "votes": 1, "needed": 2}
+2026-11-19T15:52:58.632Z	INFO	raft/node.go:354	→ follower	{"node": "node3", "from": "PreCandidate", "term": 1, "leader": ""}
+2026-11-19T15:52:58.736Z	INFO	raft/election.go:138	pre-vote won, escalating to election	{"node": "node1", "term": 2, "votes": 2, "needed": 2}
+2026-11-19T15:52:58.736Z	INFO	raft/node.go:394	→ candidate	{"node": "node1", "term": 2}
+2026-11-19T15:52:58.736Z	INFO	raft/election.go:221	vote granted	{"node": "node3", "candidate": "node1", "term": 2}
+2026-11-19T15:52:58.736Z	INFO	raft/election.go:146	election won	{"node": "node1", "term": 2, "votes": 2}
+2026-11-19T15:52:58.736Z	INFO	raft/node.go:420	→ leader	{"node": "node1", "term": 2, "log_index": 22}
+2026-11-19T15:52:58.736Z	INFO	raft/node.go:354	→ follower	{"node": "node3", "from": "Follower", "term": 2, "leader": "node1"}
+2026-11-19T15:52:58.736Z	INFO	raft/replication.go:307	committed	{"node": "node1", "index": 22, "term": 2}
+2026-11-19T15:52:59.523Z	INFO	raft/node.go:354	→ follower	{"node": "node2", "from": "Leader", "term": 2, "leader": ""}
+2026-11-19T15:52:59.523Z	WARN	raft/replication.go:90	log conflict: truncating	{"node": "node2", "from_index": 22, "local_term": 1, "leader_term": 2}
+github.com/ani03sha/raftly/raft.(*RaftNode).handleAppendEntries
+	/src/raftly/raft/replication.go:90
+github.com/ani03sha/raftly/raft.(*RaftNode).HandleAppendEntries
+	/src/raftly/raft/node.go:558
+github.com/ani03sha/raftly/transport.(*InMemTransport).SendAppendEntries
+	/src/raftly/transport/inmem.go:102
+github.com/ani03sha/raftly/raft.(*RaftNode).replicateTo
+	/src/raftly/raft/replication.go:207
+--- PASS: TestChaosLeaderIsolation (1.83s)
+PASS
+ok  	github.com/ani03sha/raftly/tests	1.833s
+RESULT: PASS (leader-isolation-write-loss)
+
+========================================
+Scenario: wal-torn-write
+========================================
+Running scenario: wal-torn-write (TestChaosTornWrite)
+=== RUN   TestChaosTornWrite
+2026-11-19T15:53:00.813Z	INFO	raft/node.go:394	→ candidate	{"node": "node1", "term": 1}
+2026-11-19T15:53:00.813Z	INFO	raft/node.go:420	→ leader	{"node": "node1", "term": 1, "log_index": 1}
+2026-11-19T15:53:00.813Z	INFO	raft/replication.go:307	committed	{"node": "node1", "index": 1, "term": 1}
+2026-11-19T15:53:00.819Z	INFO	raft/replication.go:307	committed	{"node": "node1", "index": 2, "term": 1}
+2026-11-19T15:53:00.819Z	INFO	raft/replication.go:307	committed	{"node": "node1", "index": 3, "term": 1}
+2026-11-19T15:53:00.819Z	INFO	raft/replication.go:307	committed	{"node": "node1", "index": 4, "term": 1}
+2026-11-19T15:53:00.819Z	INFO	raft/replication.go:307	committed	{"node": "node1", "index": 5, "term": 1}
+2026-11-19T15:53:00.819Z	INFO	raft/replication.go:307	committed	{"node": "node1", "index": 6, "term": 1}
+2026-11-19T15:53:00.820Z	INFO	raft/node.go:172	WAL recovered	{"node": "node1", "term": 1, "voted_for": "node1", "entries": 6}
+2026-11-19T15:53:01.017Z	INFO	raft/node.go:394	→ candidate	{"node": "node1", "term": 2}
+2026-11-19T15:53:01.017Z	INFO	raft/node.go:420	→ leader	{"node": "node1", "term": 2, "log_index": 7}
+2026-11-19T15:53:01.017Z	INFO	raft/replication.go:307	committed	{"node": "node1", "index": 7, "term": 2}
+--- PASS: TestChaosTornWrite (0.36s)
+PASS
+ok  	github.com/ani03sha/raftly/tests	0.369s
+RESULT: PASS (wal-torn-write)
+
+========================================
+Scenario: stale-log-elected-leader
+========================================
+Running scenario: stale-log-elected-leader (TestChaosStaleElection)
+=== RUN   TestChaosStaleElection
+2026-11-19T15:53:01.817Z	INFO	raft/election.go:138	pre-vote won, escalating to election	{"node": "node3", "term": 1, "votes": 2, "needed": 2}
+2026-11-19T15:53:01.818Z	INFO	raft/node.go:394	→ candidate	{"node": "node3", "term": 1}
+2026-11-19T15:53:01.818Z	INFO	raft/election.go:221	vote granted	{"node": "node2", "candidate": "node3", "term": 1}
+2026-11-19T15:53:01.818Z	INFO	raft/election.go:146	election won	{"node": "node3", "term": 1, "votes": 2}
+2026-11-19T15:53:01.818Z	INFO	raft/node.go:420	→ leader	{"node": "node3", "term": 1, "log_index": 1}
+2026-11-19T15:53:01.818Z	INFO	raft/election.go:221	vote granted	{"node": "node1", "candidate": "node3", "term": 1}
+2026-11-19T15:53:01.818Z	INFO	raft/node.go:354	→ follower	{"node": "node2", "from": "Follower", "term": 1, "leader": "node3"}
+2026-11-19T15:53:01.818Z	INFO	raft/replication.go:307	committed	{"node": "node3", "index": 1, "term": 1}
+2026-11-19T15:53:01.818Z	INFO	raft/node.go:354	→ follower	{"node": "node1", "from": "Follower", "term": 1, "leader": "node3"}
+2026-11-19T15:53:01.821Z	INFO	raft/replication.go:307	committed	{"node": "node3", "index": 2, "term": 1}
+2026-11-19T15:53:01.821Z	INFO	raft/replication.go:307	committed	{"node": "node3", "index": 3, "term": 1}
+2026-11-19T15:53:01.821Z	INFO	raft/replication.go:307	committed	{"node": "node3", "index": 4, "term": 1}
+2026-11-19T15:53:01.821Z	INFO	raft/replication.go:307	committed	{"node": "node3", "index": 5, "term": 1}
+2026-11-19T15:53:01.821Z	INFO	raft/replication.go:307	committed	{"node": "node3", "index": 6, "term": 1}
+2026-11-19T15:53:01.821Z	INFO	raft/replication.go:307	committed	{"node": "node3", "index": 7, "term": 1}
+2026-11-19T15:53:01.821Z	INFO	raft/replication.go:307	committed	{"node": "node3", "index": 8, "term": 1}
+2026-11-19T15:53:01.821Z	INFO	raft/replication.go:307	committed	{"node": "node3", "index": 9, "term": 1}
+2026-11-19T15:53:01.821Z	INFO	raft/replication.go:307	committed	{"node": "node3", "index": 10, "term": 1}
+2026-11-19T15:53:01.821Z	INFO	raft/replication.go:307	committed	{"node": "node3", "index": 11, "term": 1}
+2026-11-19T15:53:01.922Z	INFO	raft/replication.go:307	committed	{"node": "node3", "index": 12, "term": 1}
+2026-11-19T15:53:01.922Z	INFO	raft/replication.go:307	committed	{"node": "node3", "index": 13, "term": 1}
+2026-11-19T15:53:01.922Z	INFO	raft/replication.go:307	committed	{"node": "node3", "index": 14, "term": 1}
+2026-11-19T15:53:01.922Z	INFO	raft/replication.go:307	committed	{"node": "node3", "index": 15, "term": 1}
+2026-11-19T15:53:01.922Z	INFO	raft/replication.go:307	committed	{"node": "node3", "index": 16, "term": 1}
+2026-11-19T15:53:01.922Z	INFO	raft/replication.go:307	committed	{"node": "node3", "index": 17, "term": 1}
+2026-11-19T15:53:01.922Z	INFO	raft/replication.go:307	committed	{"node": "node3", "index": 18, "term": 1}
+2026-11-19T15:53:01.922Z	INFO	raft/replication.go:307	committed	{"node": "node3", "index": 19, "term": 1}
+2026-11-19T15:53:01.922Z	INFO	raft/replication.go:307	committed	{"node": "node3", "index": 20, "term": 1}
+2026-11-19T15:53:01.922Z	INFO	raft/replication.go:307	committed	{"node": "node3", "index": 21, "term": 1}
+2026-11-19T15:53:02.125Z	INFO	raft/election.go:159	election lost	{"node": "node1", "term": 1, "votes": 1, "needed": 2}
+2026-11-19T15:53:02.125Z	INFO	raft/node.go:354	→ follower	{"node": "node1", "from": "PreCandidate", "term": 1, "leader": ""}
+2026-11-19T15:53:02.148Z	INFO	raft/election.go:159	election lost	{"node": "node2", "term": 1, "votes": 1, "needed": 2}
+2026-11-19T15:53:02.149Z	INFO	raft/node.go:354	→ follower	{"node": "node2", "from": "PreCandidate", "term": 1, "leader": ""}
+2026-11-19T15:53:02.367Z	INFO	raft/election.go:138	pre-vote won, escalating to election	{"node": "node1", "term": 2, "votes": 2, "needed": 2}
+2026-11-19T15:53:02.367Z	INFO	raft/node.go:394	→ candidate	{"node": "node1", "term": 2}
+2026-11-19T15:53:02.367Z	INFO	raft/election.go:191	vote denied: already voted	{"node": "node3", "candidate": "node1", "voted_for": "node3", "term": 2}
+2026-11-19T15:53:02.367Z	INFO	raft/election.go:221	vote granted	{"node": "node2", "candidate": "node1", "term": 2}
+2026-11-19T15:53:02.367Z	INFO	raft/election.go:146	election won	{"node": "node1", "term": 2, "votes": 2}
+2026-11-19T15:53:02.367Z	INFO	raft/node.go:420	→ leader	{"node": "node1", "term": 2, "log_index": 22}
+2026-11-19T15:53:02.367Z	INFO	raft/node.go:354	→ follower	{"node": "node2", "from": "Follower", "term": 2, "leader": "node1"}
+2026-11-19T15:53:02.367Z	INFO	raft/node.go:354	→ follower	{"node": "node3", "from": "Follower", "term": 2, "leader": "node1"}
+2026-11-19T15:53:02.373Z	INFO	raft/replication.go:307	committed	{"node": "node1", "index": 22, "term": 2}
+--- PASS: TestChaosStaleElection (1.30s)
+PASS
+ok  	github.com/ani03sha/raftly/tests	1.313s
+RESULT: PASS (stale-log-elected-leader)
+
+========================================
+FINAL RESULT: PASS
+Finished at: 2026-11-19T15:53:02Z
+Log file: /results/scenarios-2026-11-19T15:52:32Z.log

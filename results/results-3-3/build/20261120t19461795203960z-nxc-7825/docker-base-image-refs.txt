@@ -1,0 +1,3 @@
+alpine:3.21
+golang:1.26-alpine
+node:20-alpine

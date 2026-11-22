@@ -1,0 +1,1 @@
+/nix/store/6s0g6fm4gjlrwr1bc18mqxp9mcndfqsz-raftly-server-0.1.0/bin/raftly-server

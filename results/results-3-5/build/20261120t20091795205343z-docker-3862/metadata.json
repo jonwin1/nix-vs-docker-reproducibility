@@ -1,0 +1,33 @@
+{
+  "run_id": "20261120t20091795205343z-docker-3862",
+  "method": "docker",
+  "started_at": "2026-11-20T20:09:04.214060+00:00",
+  "host": "nixos",
+  "architecture": "x86_64",
+  "platform": "Linux-6.12.63-x86_64-with-glibc2.40",
+  "experiment_repository_commit": "a936047c16fba0a5b78e215d6eb8748317cedac5",
+  "experiment_repository_dirty": false,
+  "raftly_submodule_commit": "235a033c44c88a3de0ddd290ab0c522b9770ed41",
+  "nxc_locked_inputs": {
+    "nixpkgs": {
+      "rev": "8c50a710ddca43d7a530fb805ad55bde8d0141c5",
+      "narHash": "sha256-md0zn0RnwNvPyASas1yG5YUuwQ4ALA6ucL50l0DvqCo=",
+      "type": "github"
+    },
+    "nxc": {
+      "rev": "56693b6111e413b003132ebc3c49de3809123e18",
+      "ref": "25.05",
+      "narHash": "sha256-J0/rM+Vw4J4KXjv1Nj3ULGpMXmLvCvDds/2aYaSMfVo=",
+      "type": "git"
+    }
+  },
+  "tools": {
+    "docker": "Docker version 27.5.1, build v27.5.1",
+    "docker_client_server": "27.5.1 / 27.5.1",
+    "docker_compose": "2.36.0",
+    "buildx": "github.com/docker/buildx v0.23.0",
+    "nix": "nix (Nix) 2.28.5",
+    "nxc": "nxc, version 0.7.11",
+    "go": null
+  }
+}

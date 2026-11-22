@@ -1,0 +1,11 @@
+method,condition,builds,binary,environment,base_images
+docker,1,5/5,e657054b,08c894b2 (17),ef9b9c9f
+docker,2,5/5,bcd3180d,08c894b2 (17),6333290d
+docker,3,5/5,bcd3180d,08c894b2 (17),b6535383
+docker,2511,5/5,bcd3180d,08c894b2 (17),b6535383
+docker,2605,0/5,NA,NA,NA
+nxc,1,5/5,67dad171,4ceb3cd1 (516),c21c5610
+nxc,2,5/5,67dad171,4ceb3cd1 (516),c21c5610
+nxc,3,5/5,67dad171,4ceb3cd1 (516),c21c5610
+nxc,2511,5/5,67dad171,4ceb3cd1 (516),c21c5610
+nxc,2605,5/5,67dad171,4ceb3cd1 (516),e64b22a2

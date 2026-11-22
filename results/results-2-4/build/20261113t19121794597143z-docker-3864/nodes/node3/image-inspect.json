@@ -1,0 +1,68 @@
+[
+    {
+        "Id": "sha256:40705a3c8d163960679de7d6da8e5712da6f62f726a809c1d1b2cfc9bc9adb7c",
+        "RepoTags": [
+            "raftly-repro-20261113t19121794597143z-docker-3864-node3:latest"
+        ],
+        "RepoDigests": [],
+        "Parent": "",
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-11-13T19:12:56.380269423Z",
+        "DockerVersion": "",
+        "Author": "",
+        "Config": {
+            "Hostname": "",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": false,
+            "AttachStderr": false,
+            "ExposedPorts": {
+                "7001/tcp": {},
+                "8001/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+            ],
+            "Cmd": null,
+            "Image": "",
+            "Volumes": null,
+            "WorkingDir": "/",
+            "Entrypoint": [
+                "/bin/raftly-server"
+            ],
+            "OnBuild": null,
+            "Labels": {
+                "com.docker.compose.project": "raftly-repro-20261113t19121794597143z-docker-3864",
+                "com.docker.compose.service": "node3",
+                "com.docker.compose.version": "2.36.0"
+            }
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 23090812,
+        "GraphDriver": {
+            "Data": {
+                "LowerDir": "/home/user/.local/share/docker/overlay2/odgt225f771joc3ynl1bx7108/diff:/home/user/.local/share/docker/overlay2/2f188e6823c8b5c45e163dd960c375b3e5601a91a46598fc5c6e5bfd92659a28/diff",
+                "MergedDir": "/home/user/.local/share/docker/overlay2/uu8z1ncflwuhfkn2lw3dqw4lo/merged",
+                "UpperDir": "/home/user/.local/share/docker/overlay2/uu8z1ncflwuhfkn2lw3dqw4lo/diff",
+                "WorkDir": "/home/user/.local/share/docker/overlay2/uu8z1ncflwuhfkn2lw3dqw4lo/work"
+            },
+            "Name": "overlay2"
+        },
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:42cc7504d9d5f918d6ca52d96706e7b602c8ffca5b80b1cad44e004e1c69fb70",
+                "sha256:e277ea399c442da68f6bbddacf1b91af97ec138f7bc37921a69768a0eca53c7c",
+                "sha256:471f71b15821bc5422be00c125f7bad5a21eef212a6f31c722412de6525f1133"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-11-13T19:12:56.426939514Z"
+        }
+    }
+]

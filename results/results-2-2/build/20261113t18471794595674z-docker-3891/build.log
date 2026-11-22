@@ -1,0 +1,227 @@
+Compose can now delegate builds to bake for better performance.
+ To do so, set COMPOSE_BAKE=true.
+#0 building with "default" instance using docker driver
+
+#1 [node2 internal] load build definition from Dockerfile
+#1 transferring dockerfile: 820B done
+#1 DONE 0.0s
+
+#2 [node1 internal] load build definition from Dockerfile
+#2 transferring dockerfile: 820B done
+#2 DONE 0.0s
+
+#3 [node3 internal] load build definition from Dockerfile
+#3 transferring dockerfile: 820B done
+#3 DONE 0.0s
+
+#4 [node1 internal] load metadata for docker.io/library/golang:1.26-alpine
+#4 DONE 1.5s
+
+#5 [node1 internal] load metadata for docker.io/library/alpine:3.21
+#5 DONE 1.5s
+
+#6 [node2 internal] load metadata for docker.io/library/node:20-alpine
+#6 DONE 1.5s
+
+#7 [node2 internal] load .dockerignore
+#7 transferring context: 249B 0.0s done
+#7 DONE 0.0s
+
+#8 [node1 internal] load .dockerignore
+#8 transferring context: 249B 0.0s done
+#8 DONE 0.0s
+
+#9 [node3 internal] load .dockerignore
+#9 transferring context: 249B 0.0s done
+#9 DONE 0.0s
+
+#10 [node1 stage-2 1/3] FROM docker.io/library/alpine:3.21@sha256:bc21487101ae47172509130ee1092cc273a831968d64b617776d1f69c81e42ab
+#10 resolve docker.io/library/alpine:3.21@sha256:bc21487101ae47172509130ee1092cc273a831968d64b617776d1f69c81e42ab done
+#10 sha256:bc21487101ae47172509130ee1092cc273a831968d64b617776d1f69c81e42ab 9.23kB / 9.23kB done
+#10 sha256:2d8a11041a92082ba21e364dec73559ce44f1de69b60fa68315f6d3774e59117 1.02kB / 1.02kB done
+#10 sha256:e50d940e9d2c4d81e5b3506b2ed87bfc7e91267b36ff016eb4b4cb21c39a3331 612B / 612B done
+#10 ...
+
+#11 [node1 internal] load build context
+#11 transferring context: 1.70MB 0.1s done
+#11 DONE 0.1s
+
+#12 [node2 internal] load build context
+#12 transferring context: 1.70MB 0.1s done
+#12 DONE 0.1s
+
+#13 [node3 internal] load build context
+#13 transferring context: 1.70MB 0.1s done
+#13 DONE 0.1s
+
+#10 [node1 stage-2 1/3] FROM docker.io/library/alpine:3.21@sha256:bc21487101ae47172509130ee1092cc273a831968d64b617776d1f69c81e42ab
+#10 sha256:bc21487101ae47172509130ee1092cc273a831968d64b617776d1f69c81e42ab 9.23kB / 9.23kB done
+#10 sha256:2d8a11041a92082ba21e364dec73559ce44f1de69b60fa68315f6d3774e59117 1.02kB / 1.02kB done
+#10 sha256:e50d940e9d2c4d81e5b3506b2ed87bfc7e91267b36ff016eb4b4cb21c39a3331 612B / 612B done
+#10 sha256:871d48e9bf6b789a439a4a19c1e152009924d818e60f7c51e498573223cd7cda 0B / 3.63MB 4.7s
+#10 sha256:871d48e9bf6b789a439a4a19c1e152009924d818e60f7c51e498573223cd7cda 1.05MB / 3.63MB 6.3s
+#10 sha256:871d48e9bf6b789a439a4a19c1e152009924d818e60f7c51e498573223cd7cda 2.10MB / 3.63MB 7.1s
+#10 ...
+
+#14 [node1 ui-builder 1/6] FROM docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293
+#14 resolve docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293 done
+#14 sha256:6a0ac1617861a677b045b7ff88545213ec31c0ff08763195a70a4a5adda577bb 3.86MB / 3.86MB 3.7s done
+#14 sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 43.23MB / 43.23MB 5.9s done
+#14 sha256:b2cbbfe903b0821005780971ddc5892edcc4ce74c5a48d82e1d2b382edac3122 1.26MB / 1.26MB 1.9s done
+#14 sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293 7.67kB / 7.67kB done
+#14 sha256:afdf98210b07b586eb71fa22ba2e432e058e4cd1304d31ed60888755b8c865fb 1.72kB / 1.72kB done
+#14 sha256:11cedc39e663e7c5d5cb9cc77a461a0d2adc25537b94e6831a6108f09cb2001b 6.52kB / 6.52kB done
+#14 sha256:fff4e2c1b189bf87d63ad8bd07f7f4eb288d6f2b6a07a8bb44c60e8c075d2096 445B / 445B 2.1s done
+#14 extracting sha256:6a0ac1617861a677b045b7ff88545213ec31c0ff08763195a70a4a5adda577bb 0.1s done
+#14 extracting sha256:4feea04c154301db6f4a496efa397b3db96603b1c009c797cfdde77bea8b3287 1.4s done
+#14 extracting sha256:b2cbbfe903b0821005780971ddc5892edcc4ce74c5a48d82e1d2b382edac3122 0.0s done
+#14 extracting sha256:fff4e2c1b189bf87d63ad8bd07f7f4eb288d6f2b6a07a8bb44c60e8c075d2096 done
+#14 DONE 7.3s
+
+#15 [node3 ui-builder 2/6] WORKDIR /ui
+#15 DONE 0.0s
+
+#16 [node2 ui-builder 3/6] COPY ui/package.json ui/package-lock.json* ./
+#16 DONE 0.0s
+
+#10 [node1 stage-2 1/3] FROM docker.io/library/alpine:3.21@sha256:bc21487101ae47172509130ee1092cc273a831968d64b617776d1f69c81e42ab
+#10 sha256:871d48e9bf6b789a439a4a19c1e152009924d818e60f7c51e498573223cd7cda 3.15MB / 3.63MB 8.0s
+#10 sha256:871d48e9bf6b789a439a4a19c1e152009924d818e60f7c51e498573223cd7cda 3.63MB / 3.63MB 8.1s done
+#10 extracting sha256:871d48e9bf6b789a439a4a19c1e152009924d818e60f7c51e498573223cd7cda
+#10 extracting sha256:871d48e9bf6b789a439a4a19c1e152009924d818e60f7c51e498573223cd7cda 0.1s done
+#10 DONE 8.2s
+
+#17 [node2 stage-2 2/3] RUN apk add --no-cache ca-certificates tzdata
+#17 0.114 fetch https://dl-cdn.alpinelinux.org/alpine/v3.21/main/x86_64/APKINDEX.tar.gz
+#17 ...
+
+#18 [node3 builder 1/8] FROM docker.io/library/golang:1.26-alpine@sha256:30b1e546a9c7fa3b747c2bdba3a0c7bdf3a02ebb4c5b8405d2f948d7e8aac4ec
+#18 resolve docker.io/library/golang:1.26-alpine@sha256:30b1e546a9c7fa3b747c2bdba3a0c7bdf3a02ebb4c5b8405d2f948d7e8aac4ec done
+#18 sha256:30b1e546a9c7fa3b747c2bdba3a0c7bdf3a02ebb4c5b8405d2f948d7e8aac4ec 10.30kB / 10.30kB done
+#18 sha256:f496f8c537ed506626ee1a6913afb32c45068a48697163c088f604cc775a0c38 1.92kB / 1.92kB done
+#18 sha256:c759fe8ff9acf53c9179cb435419f2e673e121fa5432c1e945c12e509a99a5cc 2.19kB / 2.19kB done
+#18 sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17 3.85MB / 3.85MB 3.9s done
+#18 sha256:407d6181972c5c0c17b9ef164cc0e6c659c9a6a57b05347f559decdfc4b9c524 244.48kB / 244.48kB 4.1s done
+#18 extracting sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17 0.1s done
+#18 sha256:6dbc954da649613d4c282586205a0e44ab2d9d17be5dfde8d18d13f7461fad21 23.07MB / 67.42MB 10.0s
+#18 extracting sha256:407d6181972c5c0c17b9ef164cc0e6c659c9a6a57b05347f559decdfc4b9c524 0.0s done
+#18 sha256:909e815342c1afa6ce5872dd9288edd18c68f719e619aebfd28eb8a1d6444de6 127B / 127B 4.3s done
+#18 sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 32B / 32B 4.5s done
+#18 sha256:6dbc954da649613d4c282586205a0e44ab2d9d17be5dfde8d18d13f7461fad21 27.26MB / 67.42MB 10.8s
+#18 ...
+
+#17 [node2 stage-2 2/3] RUN apk add --no-cache ca-certificates tzdata
+#17 2.999 fetch https://dl-cdn.alpinelinux.org/alpine/v3.21/community/x86_64/APKINDEX.tar.gz
+#17 4.049 (1/2) Installing ca-certificates (20261020-r0)
+#17 4.099 (2/2) Installing tzdata (2026f-r0)
+#17 4.195 Executing busybox-1.37.0-r14.trigger
+#17 4.197 Executing ca-certificates-20261020-r0.trigger
+#17 4.215 OK: 8 MiB in 17 packages
+#17 DONE 4.3s
+
+#18 [node3 builder 1/8] FROM docker.io/library/golang:1.26-alpine@sha256:30b1e546a9c7fa3b747c2bdba3a0c7bdf3a02ebb4c5b8405d2f948d7e8aac4ec
+#18 sha256:6dbc954da649613d4c282586205a0e44ab2d9d17be5dfde8d18d13f7461fad21 37.75MB / 67.42MB 12.7s
+#18 sha256:6dbc954da649613d4c282586205a0e44ab2d9d17be5dfde8d18d13f7461fad21 41.94MB / 67.42MB 13.2s
+#18 sha256:6dbc954da649613d4c282586205a0e44ab2d9d17be5dfde8d18d13f7461fad21 47.19MB / 67.42MB 13.7s
+#18 ...
+
+#19 [node1 ui-builder 4/6] RUN npm install --no-audit --no-fund
+#19 6.439 
+#19 6.439 added 135 packages in 6s
+#19 6.440 npm notice
+#19 6.440 npm notice New major version of npm available! 10.8.2 -> 12.2.2
+#19 6.440 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.2
+#19 6.440 npm notice To update run: npm install -g npm@12.2.2
+#19 6.440 npm notice
+#19 DONE 6.5s
+
+#20 [node3 ui-builder 5/6] COPY ui/ ./
+#20 DONE 0.0s
+
+#18 [node3 builder 1/8] FROM docker.io/library/golang:1.26-alpine@sha256:30b1e546a9c7fa3b747c2bdba3a0c7bdf3a02ebb4c5b8405d2f948d7e8aac4ec
+#18 sha256:6dbc954da649613d4c282586205a0e44ab2d9d17be5dfde8d18d13f7461fad21 51.38MB / 67.42MB 14.3s
+#18 sha256:6dbc954da649613d4c282586205a0e44ab2d9d17be5dfde8d18d13f7461fad21 55.57MB / 67.42MB 14.9s
+#18 sha256:6dbc954da649613d4c282586205a0e44ab2d9d17be5dfde8d18d13f7461fad21 59.77MB / 67.42MB 15.4s
+#18 sha256:6dbc954da649613d4c282586205a0e44ab2d9d17be5dfde8d18d13f7461fad21 63.96MB / 67.42MB 15.8s
+#18 sha256:6dbc954da649613d4c282586205a0e44ab2d9d17be5dfde8d18d13f7461fad21 67.42MB / 67.42MB 16.1s done
+#18 extracting sha256:6dbc954da649613d4c282586205a0e44ab2d9d17be5dfde8d18d13f7461fad21 0.1s
+#18 ...
+
+#21 [node2 ui-builder 6/6] RUN npm run build
+#21 0.238 
+#21 0.238 > raftly-ui@0.1.0 build
+#21 0.238 > tsc -b && vite build
+#21 0.238 
+#21 2.201 vite v5.4.21 building for production...
+#21 2.254 transforming...
+#21 2.483 Browserslist: browsers data (caniuse-lite) is 7 months old. Please run:
+#21 2.483   npx update-browserslist-db@latest
+#21 2.483   Why you should do it regularly: https://github.com/browserslist/update-db#readme
+#21 3.327 ✓ 39 modules transformed.
+#21 3.434 rendering chunks...
+#21 3.440 computing gzip size...
+#21 3.447 dist/index.html                   0.98 kB │ gzip:  0.56 kB
+#21 3.447 dist/assets/index-DY8dOtW4.css   25.03 kB │ gzip:  4.98 kB
+#21 3.447 dist/assets/index-m5Pm_7du.js   187.31 kB │ gzip: 58.09 kB
+#21 3.447 ✓ built in 1.22s
+#21 DONE 3.5s
+
+#18 [node3 builder 1/8] FROM docker.io/library/golang:1.26-alpine@sha256:30b1e546a9c7fa3b747c2bdba3a0c7bdf3a02ebb4c5b8405d2f948d7e8aac4ec
+#18 extracting sha256:6dbc954da649613d4c282586205a0e44ab2d9d17be5dfde8d18d13f7461fad21 3.3s done
+#18 extracting sha256:909e815342c1afa6ce5872dd9288edd18c68f719e619aebfd28eb8a1d6444de6 done
+#18 extracting sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 done
+#18 DONE 19.5s
+
+#22 [node3 builder 2/8] WORKDIR /src
+#22 DONE 0.0s
+
+#23 [node2 builder 3/8] COPY go.mod go.sum ./
+#23 DONE 0.0s
+
+#24 [node1 builder 4/8] RUN go mod download
+#24 DONE 5.5s
+
+#25 [node2 builder 5/8] COPY . .
+#25 DONE 0.0s
+
+#26 [node3 builder 6/8] RUN rm -rf web/dist
+#26 DONE 0.1s
+
+#27 [node2 builder 7/8] COPY --from=ui-builder /ui/dist ./web/dist
+#27 DONE 0.0s
+
+#28 [node2 builder 8/8] RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /bin/raftly-server ./cmd/server
+#28 DONE 9.3s
+
+#29 [node1 stage-2 3/3] COPY --from=builder /bin/raftly-server /bin/raftly-server
+#29 DONE 0.0s
+
+#30 [node1] exporting to image
+#30 exporting layers 0.0s done
+#30 writing image sha256:f07cc0fc503d244e24f5d3052dac560753f04f19d44c1def940c9647bbda26ea done
+#30 naming to docker.io/library/raftly-repro-20261113t18471794595674z-docker-3891-node1 done
+#30 DONE 0.0s
+
+#31 [node2] exporting to image
+#31 exporting layers 0.0s done
+#31 writing image sha256:f17b7584ee0902dcb6d969304e871dfc605fd78a0ab2af92cd8bd7cc65b0e37a done
+#31 naming to docker.io/library/raftly-repro-20261113t18471794595674z-docker-3891-node2 done
+#31 DONE 0.0s
+
+#32 [node3] exporting to image
+#32 exporting layers 0.0s done
+#32 writing image sha256:37bf3c1d2b89a37b9db3986e8157d6a445b677e28cb1542cbbece33c8d18805a done
+#32 naming to docker.io/library/raftly-repro-20261113t18471794595674z-docker-3891-node3 done
+#32 DONE 0.0s
+
+#33 [node2] resolving provenance for metadata file
+#33 DONE 0.0s
+
+#34 [node1] resolving provenance for metadata file
+#34 DONE 0.0s
+
+#35 [node3] resolving provenance for metadata file
+#35 DONE 0.0s
+ node1  Built
+ node2  Built
+ node3  Built

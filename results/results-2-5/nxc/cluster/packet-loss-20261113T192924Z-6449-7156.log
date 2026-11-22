@@ -1,0 +1,46 @@
+[0s] ========================================
+[0s] Scenario: packet-loss
+[0s] ========================================
+[0s] Run ID: 20261113T192924Z-6449-7156
+[0s] Started at: 2026-11-13T19:29:24Z
+[0s] Settings: writes=3 burst_writes=6 delay_ms=250 loss_rate=0.30
+[0s] CONTROL action=heal http=200
+[0s] Waiting for three reachable nodes and one leader
+[0s] Cluster is ready
+[0s] STATE phase=initial leader=node3 term=1 term_delta=0 nodes=node1:Follower/t=1/dt=0/c=13/dc=0/a=13/da=0/up=true node2:Follower/t=1/dt=0/c=13/dc=0/a=13/da=0/up=true node3:Leader/t=1/dt=0/c=13/dc=0/a=13/da=0/up=true
+[0s] Fault target=node2 current_leader=node3
+[0s] Applying loss fault to node2
+[0s] CONTROL action=loss http=200
+[3s] STATE phase=fault-active leader=node3 term=1 term_delta=0 nodes=node1:Follower/t=1/dt=0/c=13/dc=0/a=13/da=0/up=true node2:Follower/t=1/dt=0/c=13/dc=0/a=13/da=0/up=true node3:Leader/t=1/dt=0/c=13/dc=0/a=13/da=0/up=true
+[3s] Writing 3 key(s): phase=fault-write node=node1 parallel=no
+[3s] PUT phase=fault-write node=node1 key=20261113T192924Z-6449-7156-fault-write-1 http=200
+[3s] PUT phase=fault-write node=node1 key=20261113T192924Z-6449-7156-fault-write-2 http=200
+[3s] PUT phase=fault-write node=node1 key=20261113T192924Z-6449-7156-fault-write-3 http=200
+[3s] STATE phase=after-fault-writes leader=node3 term=1 term_delta=0 nodes=node1:Follower/t=1/dt=0/c=15/dc=2/a=15/da=2/up=true node2:Follower/t=1/dt=0/c=15/dc=2/a=15/da=2/up=true node3:Leader/t=1/dt=0/c=16/dc=3/a=16/da=3/up=true
+[3s] Reading written keys from all nodes
+[3s] GET node=node1 key=20261113T192924Z-6449-7156-fault-write-1 http=200 result=match value=packet-loss-fault-write-1 expected=packet-loss-fault-write-1
+[3s] GET node=node1 key=20261113T192924Z-6449-7156-fault-write-2 http=200 result=match value=packet-loss-fault-write-2 expected=packet-loss-fault-write-2
+[3s] GET node=node1 key=20261113T192924Z-6449-7156-fault-write-3 http=200 result=match value=packet-loss-fault-write-3 expected=packet-loss-fault-write-3
+[3s] GET node=node2 key=20261113T192924Z-6449-7156-fault-write-1 http=200 result=match value=packet-loss-fault-write-1 expected=packet-loss-fault-write-1
+[3s] GET node=node2 key=20261113T192924Z-6449-7156-fault-write-2 http=200 result=match value=packet-loss-fault-write-2 expected=packet-loss-fault-write-2
+[3s] GET node=node2 key=20261113T192924Z-6449-7156-fault-write-3 http=200 result=match value=packet-loss-fault-write-3 expected=packet-loss-fault-write-3
+[3s] GET node=node3 key=20261113T192924Z-6449-7156-fault-write-1 http=200 result=match value=packet-loss-fault-write-1 expected=packet-loss-fault-write-1
+[3s] GET node=node3 key=20261113T192924Z-6449-7156-fault-write-2 http=200 result=match value=packet-loss-fault-write-2 expected=packet-loss-fault-write-2
+[3s] GET node=node3 key=20261113T192924Z-6449-7156-fault-write-3 http=200 result=match value=packet-loss-fault-write-3 expected=packet-loss-fault-write-3
+[3s] CONTROL action=heal http=200
+[3s] Observing convergence for up to 12s
+[3s] OBSERVATION cluster converged
+[3s] STATE phase=after-heal leader=node3 term=1 term_delta=0 nodes=node1:Follower/t=1/dt=0/c=16/dc=3/a=16/da=3/up=true node2:Follower/t=1/dt=0/c=16/dc=3/a=16/da=3/up=true node3:Leader/t=1/dt=0/c=16/dc=3/a=16/da=3/up=true
+[3s] Reading written keys from all nodes
+[3s] GET node=node1 key=20261113T192924Z-6449-7156-fault-write-1 http=200 result=match value=packet-loss-fault-write-1 expected=packet-loss-fault-write-1
+[3s] GET node=node1 key=20261113T192924Z-6449-7156-fault-write-2 http=200 result=match value=packet-loss-fault-write-2 expected=packet-loss-fault-write-2
+[3s] GET node=node1 key=20261113T192924Z-6449-7156-fault-write-3 http=200 result=match value=packet-loss-fault-write-3 expected=packet-loss-fault-write-3
+[3s] GET node=node2 key=20261113T192924Z-6449-7156-fault-write-1 http=200 result=match value=packet-loss-fault-write-1 expected=packet-loss-fault-write-1
+[3s] GET node=node2 key=20261113T192924Z-6449-7156-fault-write-2 http=200 result=match value=packet-loss-fault-write-2 expected=packet-loss-fault-write-2
+[3s] GET node=node2 key=20261113T192924Z-6449-7156-fault-write-3 http=200 result=match value=packet-loss-fault-write-3 expected=packet-loss-fault-write-3
+[3s] GET node=node3 key=20261113T192924Z-6449-7156-fault-write-1 http=200 result=match value=packet-loss-fault-write-1 expected=packet-loss-fault-write-1
+[3s] GET node=node3 key=20261113T192924Z-6449-7156-fault-write-2 http=200 result=match value=packet-loss-fault-write-2 expected=packet-loss-fault-write-2
+[3s] GET node=node3 key=20261113T192924Z-6449-7156-fault-write-3 http=200 result=match value=packet-loss-fault-write-3 expected=packet-loss-fault-write-3
+[3s] Finished at: 2026-11-13T19:29:27Z
+[3s] Log: /var/tmp/raftly-results/cluster/packet-loss-20261113T192924Z-6449-7156.log
+[3s] Exit code: 0

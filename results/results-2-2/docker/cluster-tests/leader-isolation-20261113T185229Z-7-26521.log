@@ -1,0 +1,55 @@
+[0s] ========================================
+[0s] Scenario: leader-isolation
+[0s] ========================================
+[0s] Run ID: 20261113T185229Z-7-26521
+[0s] Started at: 2026-11-13T18:52:29Z
+[0s] Settings: writes=3 burst_writes=6 delay_ms=250 loss_rate=0.30
+[0s] CONTROL action=heal http=200
+[0s] Waiting for three reachable nodes and one leader
+[0s] Cluster is ready
+[0s] STATE phase=initial leader=node2 term=1 term_delta=0 nodes=node1:Follower/t=1/dt=0/c=19/dc=0/a=19/da=0/up=true node2:Leader/t=1/dt=0/c=19/dc=0/a=19/da=0/up=true node3:Follower/t=1/dt=0/c=19/dc=0/a=19/da=0/up=true
+[0s] Isolating current leader=node2
+[0s] CONTROL action=isolate http=200
+[1s] STATE phase=leader-isolated leader=node2 term=3 term_delta=2 nodes=node1:Leader/t=3/dt=2/c=20/dc=1/a=20/da=1/up=true node2:Leader/t=1/dt=0/c=19/dc=0/a=19/da=0/up=true node3:Follower/t=3/dt=2/c=20/dc=1/a=20/da=1/up=true
+[1s] Writing 1 key(s): phase=old-leader-write node=node2 parallel=no
+[6s] PUT phase=old-leader-write node=node2 key=20261113T185229Z-7-26521-old-leader-write-1 http=000
+[7s] STATE phase=leader-watch-1 leader=node2 term=3 term_delta=2 nodes=node1:Leader/t=3/dt=2/c=20/dc=1/a=20/da=1/up=true node2:Leader/t=1/dt=0/c=19/dc=0/a=19/da=0/up=true node3:Follower/t=3/dt=2/c=20/dc=1/a=20/da=1/up=true
+[7s] OBSERVATION replacement_leader=node1 observed_after_about_1s
+[7s] Writing 3 key(s): phase=new-leader-write node=node1 parallel=no
+[7s] PUT phase=new-leader-write node=node1 key=20261113T185229Z-7-26521-new-leader-write-1 http=200
+[7s] PUT phase=new-leader-write node=node1 key=20261113T185229Z-7-26521-new-leader-write-2 http=200
+[7s] PUT phase=new-leader-write node=node1 key=20261113T185229Z-7-26521-new-leader-write-3 http=200
+[7s] STATE phase=after-new-leader-writes leader=node2 term=3 term_delta=2 nodes=node1:Leader/t=3/dt=2/c=23/dc=4/a=23/da=4/up=true node2:Leader/t=1/dt=0/c=19/dc=0/a=19/da=0/up=true node3:Follower/t=3/dt=2/c=22/dc=3/a=22/da=3/up=true
+[7s] Reading written keys from all nodes
+[7s] GET node=node1 key=20261113T185229Z-7-26521-old-leader-write-1 http=404 result=missing value=<empty> expected=leader-isolation-old-leader-write-1
+[7s] GET node=node1 key=20261113T185229Z-7-26521-new-leader-write-1 http=200 result=match value=leader-isolation-new-leader-write-1 expected=leader-isolation-new-leader-write-1
+[7s] GET node=node1 key=20261113T185229Z-7-26521-new-leader-write-2 http=200 result=match value=leader-isolation-new-leader-write-2 expected=leader-isolation-new-leader-write-2
+[7s] GET node=node1 key=20261113T185229Z-7-26521-new-leader-write-3 http=200 result=match value=leader-isolation-new-leader-write-3 expected=leader-isolation-new-leader-write-3
+[7s] GET node=node2 key=20261113T185229Z-7-26521-old-leader-write-1 http=404 result=missing value=<empty> expected=leader-isolation-old-leader-write-1
+[7s] GET node=node2 key=20261113T185229Z-7-26521-new-leader-write-1 http=404 result=missing value=<empty> expected=leader-isolation-new-leader-write-1
+[7s] GET node=node2 key=20261113T185229Z-7-26521-new-leader-write-2 http=404 result=missing value=<empty> expected=leader-isolation-new-leader-write-2
+[7s] GET node=node2 key=20261113T185229Z-7-26521-new-leader-write-3 http=404 result=missing value=<empty> expected=leader-isolation-new-leader-write-3
+[7s] GET node=node3 key=20261113T185229Z-7-26521-old-leader-write-1 http=404 result=missing value=<empty> expected=leader-isolation-old-leader-write-1
+[7s] GET node=node3 key=20261113T185229Z-7-26521-new-leader-write-1 http=200 result=match value=leader-isolation-new-leader-write-1 expected=leader-isolation-new-leader-write-1
+[7s] GET node=node3 key=20261113T185229Z-7-26521-new-leader-write-2 http=200 result=match value=leader-isolation-new-leader-write-2 expected=leader-isolation-new-leader-write-2
+[7s] GET node=node3 key=20261113T185229Z-7-26521-new-leader-write-3 http=200 result=match value=leader-isolation-new-leader-write-3 expected=leader-isolation-new-leader-write-3
+[7s] CONTROL action=heal http=200
+[7s] Observing convergence for up to 12s
+[8s] OBSERVATION cluster converged
+[8s] STATE phase=after-heal leader=node1 term=3 term_delta=2 nodes=node1:Leader/t=3/dt=2/c=23/dc=4/a=23/da=4/up=true node2:Follower/t=3/dt=2/c=23/dc=4/a=23/da=4/up=true node3:Follower/t=3/dt=2/c=23/dc=4/a=23/da=4/up=true
+[8s] Reading written keys from all nodes
+[8s] GET node=node1 key=20261113T185229Z-7-26521-old-leader-write-1 http=404 result=missing value=<empty> expected=leader-isolation-old-leader-write-1
+[8s] GET node=node1 key=20261113T185229Z-7-26521-new-leader-write-1 http=200 result=match value=leader-isolation-new-leader-write-1 expected=leader-isolation-new-leader-write-1
+[8s] GET node=node1 key=20261113T185229Z-7-26521-new-leader-write-2 http=200 result=match value=leader-isolation-new-leader-write-2 expected=leader-isolation-new-leader-write-2
+[8s] GET node=node1 key=20261113T185229Z-7-26521-new-leader-write-3 http=200 result=match value=leader-isolation-new-leader-write-3 expected=leader-isolation-new-leader-write-3
+[8s] GET node=node2 key=20261113T185229Z-7-26521-old-leader-write-1 http=404 result=missing value=<empty> expected=leader-isolation-old-leader-write-1
+[8s] GET node=node2 key=20261113T185229Z-7-26521-new-leader-write-1 http=200 result=match value=leader-isolation-new-leader-write-1 expected=leader-isolation-new-leader-write-1
+[8s] GET node=node2 key=20261113T185229Z-7-26521-new-leader-write-2 http=200 result=match value=leader-isolation-new-leader-write-2 expected=leader-isolation-new-leader-write-2
+[8s] GET node=node2 key=20261113T185229Z-7-26521-new-leader-write-3 http=200 result=match value=leader-isolation-new-leader-write-3 expected=leader-isolation-new-leader-write-3
+[8s] GET node=node3 key=20261113T185229Z-7-26521-old-leader-write-1 http=404 result=missing value=<empty> expected=leader-isolation-old-leader-write-1
+[9s] GET node=node3 key=20261113T185229Z-7-26521-new-leader-write-1 http=200 result=match value=leader-isolation-new-leader-write-1 expected=leader-isolation-new-leader-write-1
+[9s] GET node=node3 key=20261113T185229Z-7-26521-new-leader-write-2 http=200 result=match value=leader-isolation-new-leader-write-2 expected=leader-isolation-new-leader-write-2
+[9s] GET node=node3 key=20261113T185229Z-7-26521-new-leader-write-3 http=200 result=match value=leader-isolation-new-leader-write-3 expected=leader-isolation-new-leader-write-3
+[9s] Finished at: 2026-11-13T18:52:38Z
+[9s] Log: /results/leader-isolation-20261113T185229Z-7-26521.log
+[9s] Exit code: 0

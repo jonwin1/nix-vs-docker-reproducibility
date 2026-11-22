@@ -1,0 +1,68 @@
+[
+    {
+        "Id": "sha256:f850f3d8454deca92914333062acc1d86ce558eae8c90dd76942f1c6bfb43d13",
+        "RepoTags": [
+            "raftly-repro-20261119t13191795094348z-docker-3869-node1:latest"
+        ],
+        "RepoDigests": [],
+        "Parent": "",
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-11-19T13:20:06.84380904Z",
+        "DockerVersion": "",
+        "Author": "",
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 23090812,
+        "GraphDriver": {
+            "Data": {
+                "LowerDir": "/home/user/.local/share/docker/overlay2/mhpw8augj9e0c8zpwvcerqnex/diff:/home/user/.local/share/docker/overlay2/4c6921637896dc8b8a1733f7db501412f8aa94b7ffba92e086afa37c87105eee/diff",
+                "MergedDir": "/home/user/.local/share/docker/overlay2/svqr5xqtszjq4fz78v6g85log/merged",
+                "UpperDir": "/home/user/.local/share/docker/overlay2/svqr5xqtszjq4fz78v6g85log/diff",
+                "WorkDir": "/home/user/.local/share/docker/overlay2/svqr5xqtszjq4fz78v6g85log/work"
+            },
+            "Name": "overlay2"
+        },
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:42cc7504d9d5f918d6ca52d96706e7b602c8ffca5b80b1cad44e004e1c69fb70",
+                "sha256:bd948a960149af80248045bee0c3383985aa3b58bee7b2d5bd2feed3767d332a",
+                "sha256:9932555f4c01b82a46164388ee7aff217b30605fb017c55c501324ba3b53396b"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-11-19T13:20:06.904214777Z"
+        },
+        "Config": {
+            "AttachStderr": false,
+            "AttachStdin": false,
+            "AttachStdout": false,
+            "Cmd": null,
+            "Domainname": "",
+            "Entrypoint": [
+                "/bin/raftly-server"
+            ],
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+            ],
+            "ExposedPorts": {
+                "7001/tcp": {},
+                "8001/tcp": {}
+            },
+            "Hostname": "",
+            "Image": "",
+            "Labels": {
+                "com.docker.compose.project": "raftly-repro-20261119t13191795094348z-docker-3869",
+                "com.docker.compose.service": "node1",
+                "com.docker.compose.version": "2.36.0"
+            },
+            "OnBuild": null,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Tty": false,
+            "User": "",
+            "Volumes": null,
+            "WorkingDir": "/"
+        }
+    }
+]

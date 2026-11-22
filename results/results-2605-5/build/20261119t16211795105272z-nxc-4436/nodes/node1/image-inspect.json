@@ -1,0 +1,51 @@
+[
+    {
+        "Architecture": "amd64",
+        "Author": "",
+        "Comment": "",
+        "Config": {
+            "AttachStderr": false,
+            "AttachStdin": false,
+            "AttachStdout": false,
+            "Cmd": null,
+            "Domainname": "",
+            "Entrypoint": null,
+            "Env": null,
+            "Hostname": "",
+            "Image": "",
+            "Labels": null,
+            "OnBuild": null,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Tty": false,
+            "User": "",
+            "Volumes": null,
+            "WorkingDir": ""
+        },
+        "Created": "1970-01-01T00:00:01Z",
+        "DockerVersion": "",
+        "GraphDriver": {
+            "Data": null,
+            "Name": "overlayfs"
+        },
+        "Id": "sha256:e64b22a27e9fa083d4a0ced8283e3c11d9c405e4aa360a2d1dee82a5ffbdaa5a",
+        "Metadata": {
+            "LastTagTime": "2026-11-19T16:23:47.590225304Z"
+        },
+        "Os": "linux",
+        "Parent": "",
+        "RepoDigests": [
+            "nxc-docker-base-image@sha256:e64b22a27e9fa083d4a0ced8283e3c11d9c405e4aa360a2d1dee82a5ffbdaa5a"
+        ],
+        "RepoTags": [
+            "nxc-docker-base-image:latest"
+        ],
+        "RootFS": {
+            "Layers": [
+                "sha256:756f26cd251626b483a792fd37f9602ddadd999621a43fe4a1008cd2ba831a22"
+            ],
+            "Type": "layers"
+        },
+        "Size": 11022
+    }
+]

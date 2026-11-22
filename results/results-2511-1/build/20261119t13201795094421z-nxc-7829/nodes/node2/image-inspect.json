@@ -1,0 +1,53 @@
+[
+    {
+        "Id": "sha256:c21c5610a958c0c8e28764e942b45d188d741aee52ccf55070dc16b4cf70b320",
+        "RepoTags": [
+            "nxc-docker-base-image:latest"
+        ],
+        "RepoDigests": [],
+        "Parent": "",
+        "Comment": "",
+        "Created": "1970-01-01T00:00:01Z",
+        "DockerVersion": "",
+        "Author": "",
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 41,
+        "GraphDriver": {
+            "Data": {
+                "MergedDir": "/home/user/.local/share/docker/overlay2/e020db0630b8ee0fc3456c31a0a793edb133007182c0b7886b824172be6e6f93/merged",
+                "UpperDir": "/home/user/.local/share/docker/overlay2/e020db0630b8ee0fc3456c31a0a793edb133007182c0b7886b824172be6e6f93/diff",
+                "WorkDir": "/home/user/.local/share/docker/overlay2/e020db0630b8ee0fc3456c31a0a793edb133007182c0b7886b824172be6e6f93/work"
+            },
+            "Name": "overlay2"
+        },
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:756f26cd251626b483a792fd37f9602ddadd999621a43fe4a1008cd2ba831a22"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "0001-01-01T00:00:00Z"
+        },
+        "Config": {
+            "AttachStderr": false,
+            "AttachStdin": false,
+            "AttachStdout": false,
+            "Cmd": null,
+            "Domainname": "",
+            "Entrypoint": null,
+            "Env": null,
+            "Hostname": "",
+            "Image": "",
+            "Labels": null,
+            "OnBuild": null,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Tty": false,
+            "User": "",
+            "Volumes": null,
+            "WorkingDir": ""
+        }
+    }
+]

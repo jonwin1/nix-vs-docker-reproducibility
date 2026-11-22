@@ -1,0 +1,46 @@
+[0s] ========================================
+[0s] Scenario: delay
+[0s] ========================================
+[0s] Run ID: 20261119T162538Z-6135-6937
+[1s] Started at: 2026-11-19T16:25:39Z
+[1s] Settings: writes=3 burst_writes=6 delay_ms=250 loss_rate=0.30
+[1s] CONTROL action=heal http=200
+[1s] Waiting for three reachable nodes and one leader
+[1s] Cluster is ready
+[1s] STATE phase=initial leader=node3 term=1 term_delta=0 nodes=node1:Follower/t=1/dt=0/c=10/dc=0/a=10/da=0/up=true node2:Follower/t=1/dt=0/c=10/dc=0/a=10/da=0/up=true node3:Leader/t=1/dt=0/c=10/dc=0/a=10/da=0/up=true
+[1s] Fault target=node2 current_leader=node3
+[1s] Applying delay fault to node2
+[1s] CONTROL action=delay http=200
+[4s] STATE phase=fault-active leader=node3 term=1 term_delta=0 nodes=node1:Follower/t=1/dt=0/c=10/dc=0/a=10/da=0/up=true node2:Follower/t=1/dt=0/c=10/dc=0/a=10/da=0/up=true node3:Leader/t=1/dt=0/c=10/dc=0/a=10/da=0/up=true
+[4s] Writing 3 key(s): phase=fault-write node=node1 parallel=no
+[4s] PUT phase=fault-write node=node1 key=20261119T162538Z-6135-6937-fault-write-1 http=200
+[4s] PUT phase=fault-write node=node1 key=20261119T162538Z-6135-6937-fault-write-2 http=200
+[4s] PUT phase=fault-write node=node1 key=20261119T162538Z-6135-6937-fault-write-3 http=200
+[4s] STATE phase=after-fault-writes leader=node3 term=1 term_delta=0 nodes=node1:Follower/t=1/dt=0/c=12/dc=2/a=12/da=2/up=true node2:Follower/t=1/dt=0/c=12/dc=2/a=12/da=2/up=true node3:Leader/t=1/dt=0/c=13/dc=3/a=13/da=3/up=true
+[4s] Reading written keys from all nodes
+[4s] GET node=node1 key=20261119T162538Z-6135-6937-fault-write-1 http=200 result=match value=delay-fault-write-1 expected=delay-fault-write-1
+[4s] GET node=node1 key=20261119T162538Z-6135-6937-fault-write-2 http=200 result=match value=delay-fault-write-2 expected=delay-fault-write-2
+[4s] GET node=node1 key=20261119T162538Z-6135-6937-fault-write-3 http=200 result=match value=delay-fault-write-3 expected=delay-fault-write-3
+[4s] GET node=node2 key=20261119T162538Z-6135-6937-fault-write-1 http=200 result=match value=delay-fault-write-1 expected=delay-fault-write-1
+[4s] GET node=node2 key=20261119T162538Z-6135-6937-fault-write-2 http=200 result=match value=delay-fault-write-2 expected=delay-fault-write-2
+[4s] GET node=node2 key=20261119T162538Z-6135-6937-fault-write-3 http=200 result=match value=delay-fault-write-3 expected=delay-fault-write-3
+[4s] GET node=node3 key=20261119T162538Z-6135-6937-fault-write-1 http=200 result=match value=delay-fault-write-1 expected=delay-fault-write-1
+[4s] GET node=node3 key=20261119T162538Z-6135-6937-fault-write-2 http=200 result=match value=delay-fault-write-2 expected=delay-fault-write-2
+[4s] GET node=node3 key=20261119T162538Z-6135-6937-fault-write-3 http=200 result=match value=delay-fault-write-3 expected=delay-fault-write-3
+[4s] CONTROL action=heal http=200
+[4s] Observing convergence for up to 12s
+[4s] OBSERVATION cluster converged
+[4s] STATE phase=after-heal leader=node3 term=1 term_delta=0 nodes=node1:Follower/t=1/dt=0/c=13/dc=3/a=13/da=3/up=true node2:Follower/t=1/dt=0/c=13/dc=3/a=13/da=3/up=true node3:Leader/t=1/dt=0/c=13/dc=3/a=13/da=3/up=true
+[4s] Reading written keys from all nodes
+[4s] GET node=node1 key=20261119T162538Z-6135-6937-fault-write-1 http=200 result=match value=delay-fault-write-1 expected=delay-fault-write-1
+[4s] GET node=node1 key=20261119T162538Z-6135-6937-fault-write-2 http=200 result=match value=delay-fault-write-2 expected=delay-fault-write-2
+[4s] GET node=node1 key=20261119T162538Z-6135-6937-fault-write-3 http=200 result=match value=delay-fault-write-3 expected=delay-fault-write-3
+[4s] GET node=node2 key=20261119T162538Z-6135-6937-fault-write-1 http=200 result=match value=delay-fault-write-1 expected=delay-fault-write-1
+[4s] GET node=node2 key=20261119T162538Z-6135-6937-fault-write-2 http=200 result=match value=delay-fault-write-2 expected=delay-fault-write-2
+[4s] GET node=node2 key=20261119T162538Z-6135-6937-fault-write-3 http=200 result=match value=delay-fault-write-3 expected=delay-fault-write-3
+[4s] GET node=node3 key=20261119T162538Z-6135-6937-fault-write-1 http=200 result=match value=delay-fault-write-1 expected=delay-fault-write-1
+[4s] GET node=node3 key=20261119T162538Z-6135-6937-fault-write-2 http=200 result=match value=delay-fault-write-2 expected=delay-fault-write-2
+[4s] GET node=node3 key=20261119T162538Z-6135-6937-fault-write-3 http=200 result=match value=delay-fault-write-3 expected=delay-fault-write-3
+[4s] Finished at: 2026-11-19T16:25:42Z
+[4s] Log: /var/tmp/raftly-results/cluster/delay-20261119T162538Z-6135-6937.log
+[4s] Exit code: 0

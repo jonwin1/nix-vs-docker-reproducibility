@@ -1,0 +1,254 @@
+[
+    {
+        "Id": "fc528f4ef422f2919d223f12a37d1345be9489e55fca85e34d460a20fcba423e",
+        "Created": "2026-11-13T19:13:04.829601962Z",
+        "Path": "/bin/raftly-server",
+        "Args": [
+            "-id=node1",
+            "-grpc-addr=:7001",
+            "-http-addr=:8001",
+            "-data-dir=/data/node1",
+            "-peers=node2=node2:7002,node3=node3:7003",
+            "-http-peers=node1=node1:8001,node2=node2:8002,node3=node3:8003"
+        ],
+        "State": {
+            "Status": "created",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "0001-01-01T00:00:00Z",
+            "FinishedAt": "0001-01-01T00:00:00Z"
+        },
+        "Image": "sha256:6f4229595326136ce4198bd92e528f6fbb0a6994507164bb03e50d4c6901baa3",
+        "ResolvConfPath": "",
+        "HostnamePath": "",
+        "HostsPath": "",
+        "LogPath": "",
+        "Name": "/raftly-repro-20261113t19121794597143z-docker-3864-node1-1",
+        "RestartCount": 0,
+        "Driver": "overlay2",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "raftly-repro-20261113t19121794597143z-docker-3864_node1-data:/data/node1:rw"
+            ],
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "raftly-repro-20261113t19121794597143z-docker-3864_raftly",
+            "PortBindings": {
+                "7001/tcp": [
+                    {
+                        "HostIp": "",
+                        "HostPort": "7001"
+                    }
+                ],
+                "8001/tcp": [
+                    {
+                        "HostIp": "",
+                        "HostPort": "8001"
+                    }
+                ]
+            },
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": null,
+            "DnsOptions": null,
+            "DnsSearch": null,
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": false,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/asound",
+                "/proc/acpi",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/sys/firmware",
+                "/sys/devices/virtual/powercap"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "GraphDriver": {
+            "Data": {
+                "LowerDir": "/home/user/.local/share/docker/overlay2/750b24ba7f7bb8962f7e00f71befe19f6c0ec70853273115146713174835e799-init/diff:/home/user/.local/share/docker/overlay2/uu8z1ncflwuhfkn2lw3dqw4lo/diff:/home/user/.local/share/docker/overlay2/odgt225f771joc3ynl1bx7108/diff:/home/user/.local/share/docker/overlay2/2f188e6823c8b5c45e163dd960c375b3e5601a91a46598fc5c6e5bfd92659a28/diff",
+                "MergedDir": "/home/user/.local/share/docker/overlay2/750b24ba7f7bb8962f7e00f71befe19f6c0ec70853273115146713174835e799/merged",
+                "UpperDir": "/home/user/.local/share/docker/overlay2/750b24ba7f7bb8962f7e00f71befe19f6c0ec70853273115146713174835e799/diff",
+                "WorkDir": "/home/user/.local/share/docker/overlay2/750b24ba7f7bb8962f7e00f71befe19f6c0ec70853273115146713174835e799/work"
+            },
+            "Name": "overlay2"
+        },
+        "Mounts": [
+            {
+                "Type": "volume",
+                "Name": "raftly-repro-20261113t19121794597143z-docker-3864_node1-data",
+                "Source": "/home/user/.local/share/docker/volumes/raftly-repro-20261113t19121794597143z-docker-3864_node1-data/_data",
+                "Destination": "/data/node1",
+                "Driver": "local",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": ""
+            }
+        ],
+        "Config": {
+            "Hostname": "fc528f4ef422",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "ExposedPorts": {
+                "7001/tcp": {},
+                "8001/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+            ],
+            "Cmd": [
+                "-id=node1",
+                "-grpc-addr=:7001",
+                "-http-addr=:8001",
+                "-data-dir=/data/node1",
+                "-peers=node2=node2:7002,node3=node3:7003",
+                "-http-peers=node1=node1:8001,node2=node2:8002,node3=node3:8003"
+            ],
+            "Image": "raftly-repro-20261113t19121794597143z-docker-3864-node1",
+            "Volumes": null,
+            "WorkingDir": "/",
+            "Entrypoint": [
+                "/bin/raftly-server"
+            ],
+            "OnBuild": null,
+            "Labels": {
+                "com.docker.compose.config-hash": "a70cc6960fa1e0db406ffab629c80dcc4f7fb5babbbd74750dbe57a143b70427",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "",
+                "com.docker.compose.image": "sha256:6f4229595326136ce4198bd92e528f6fbb0a6994507164bb03e50d4c6901baa3",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "raftly-repro-20261113t19121794597143z-docker-3864",
+                "com.docker.compose.project.config_files": "/home/user/experiment/docker/docker-compose.yml",
+                "com.docker.compose.project.working_dir": "/home/user/experiment/docker",
+                "com.docker.compose.service": "node1",
+                "com.docker.compose.version": "2.36.0"
+            }
+        },
+        "NetworkSettings": {
+            "Bridge": "",
+            "SandboxID": "",
+            "SandboxKey": "",
+            "Ports": {},
+            "HairpinMode": false,
+            "LinkLocalIPv6Address": "",
+            "LinkLocalIPv6PrefixLen": 0,
+            "SecondaryIPAddresses": null,
+            "SecondaryIPv6Addresses": null,
+            "EndpointID": "",
+            "Gateway": "",
+            "GlobalIPv6Address": "",
+            "GlobalIPv6PrefixLen": 0,
+            "IPAddress": "",
+            "IPPrefixLen": 0,
+            "IPv6Gateway": "",
+            "MacAddress": "",
+            "Networks": {
+                "raftly-repro-20261113t19121794597143z-docker-3864_raftly": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": [
+                        "raftly-repro-20261113t19121794597143z-docker-3864-node1-1",
+                        "node1"
+                    ],
+                    "MacAddress": "",
+                    "DriverOpts": null,
+                    "NetworkID": "",
+                    "EndpointID": "",
+                    "Gateway": "",
+                    "IPAddress": "",
+                    "IPPrefixLen": 0,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": null
+                }
+            }
+        }
+    }
+]
