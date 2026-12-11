@@ -1,4 +1,10 @@
-# SC Experiment Setup
+# Nix vs Docker Reproducibility
+
+This repository contains the experiment setup, collected results,
+and analysis scripts for a study of reproducibility in distributed
+systems using Docker and NixOS Compose.
+
+## Running
 
 The following experiment should be runnable on any Linux PC with virtualisation
 support and Nix installed ([Download Nix](https://nixos.org/download/#download-nix)).
@@ -47,6 +53,24 @@ support and Nix installed ([Download Nix](https://nixos.org/download/#download-n
 
 The VM has no persistent storage, which means that the next time it is started
 there is no cache or old builds remaining that could affect future results.
+
+## Citation
+
+TODO: Update once submitted/published.
+
+```bibtex
+@inproceedings{wincent2027reproducibility,
+    author    = {Wincent, Jonatan},
+    title     = {Improving the Reproducibility of Distributed
+                 Systems Environments and Behaviours with Nix},
+    booktitle = {Umeå's 30th Student Conference in Computing
+                 Science (USCCS 2027)},
+    pages     = {},
+    year      = {2027},
+    url       = {},
+    doi       = {}
+}
+```
 
 ## AI Disclaimer
 
